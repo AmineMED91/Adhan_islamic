@@ -2,9 +2,14 @@ package com.adhanislamic.app.ui
 
 import android.content.Intent
 import android.provider.Settings as AndroidSettings
+import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.adhanislamic.app.R
@@ -16,7 +21,17 @@ import java.time.LocalDate
 @Composable
 fun SettingsScreen(settings: Settings, change: ChangeSettings) {
     val context = LocalContext.current
+    var adhan by rememberSaveable { mutableStateOf(false) }
+    if (adhan) {
+        AdhanScreen(settings, change) { adhan = false }
+        return
+    }
     ScreenColumn {
+        PermissionWarnings()
+        Section(stringResource(R.string.mode_adhan)) {
+            Help(stringResource(R.string.adhan_settings_help))
+            Button(onClick = { adhan = true }) { Text(stringResource(R.string.adhan_settings_open)) }
+        }
         Section(stringResource(R.string.place_title)) { PlacePicker(settings, change) }
         Section(stringResource(R.string.language_title)) {
             LanguageChoice(settings.language) { language -> change { it.copy(language = language) } }

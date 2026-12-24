@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings as AndroidSettings
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -46,8 +47,10 @@ import com.adhanislamic.core.Prayer
 import java.time.Instant
 
 @Composable
-fun AdhanScreen(settings: Settings, change: ChangeSettings) {
+fun AdhanScreen(settings: Settings, change: ChangeSettings, onBack: () -> Unit) {
+    BackHandler(onBack = onBack)
     ScreenColumn {
+        TextButton(onBack) { Text(stringResource(R.string.back)) }
         PermissionWarnings()
         Section(stringResource(R.string.adhan_title)) {
             val modes = listOf(
@@ -68,7 +71,7 @@ fun AdhanScreen(settings: Settings, change: ChangeSettings) {
 }
 
 @Composable
-private fun PermissionWarnings() {
+fun PermissionWarnings() {
     val context = LocalContext.current
     var exact by remember { mutableStateOf(true) }
     var notifications by remember { mutableStateOf(true) }

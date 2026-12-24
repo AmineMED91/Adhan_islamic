@@ -8,7 +8,6 @@
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
     <string name="tab_times">Horaires</string>
-    <string name="tab_adhan">Adhan</string>
     <string name="tab_settings">Réglages</string>
     <string name="next_prayer">Prochaine prière : %1$s</string>
     <string name="my_position">Ma position</string>
@@ -28,6 +27,8 @@
     <string name="mode_adhan">Adhan</string>
     <string name="mode_notification">Notification</string>
     <string name="mode_silent">Aucun</string>
+    <string name="adhan_settings_help">Mode de chaque prière, son et essai.</string>
+    <string name="adhan_settings_open">Régler l\'adhan</string>
     <string name="adhan_title">À l\'heure de chaque prière</string>
     <string name="sound_title">Son de l\'adhan</string>
     <string name="sound_default">Sonnerie d\'alarme du téléphone</string>
@@ -99,6 +100,15 @@
     <string name="source_ibnsunni">Ibn as-Sounni</string>
     <string name="source_hakim">Al-Hakim</string>
     <string name="source_tabarani">At-Tabarani</string>
+    <string name="tab_quran">Coran</string>
+    <string name="quran_title">Coran</string>
+    <string name="quran_resume">Reprendre la lecture</string>
+    <string name="quran_page">Page %1$s · Juz %2$s</string>
+    <string name="surah_details">%1$s versets · page %2$s</string>
+    <string name="surah_heading">سورة %1$s</string>
+    <string name="text_smaller">Réduire le texte</string>
+    <string name="text_larger">Agrandir le texte</string>
+    <string name="quran_source">Lecture Hafs. Texte : projet Tanzil (tanzil.net), CC BY 3.0. Pages du mushaf de Médine.</string>
     <string-array name="hijri_months">
         <item>Mouharram</item>
         <item>Safar</item>

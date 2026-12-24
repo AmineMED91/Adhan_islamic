@@ -8,7 +8,6 @@
     <string name="prayer_maghrib">المغرب</string>
     <string name="prayer_isha">العشاء</string>
     <string name="tab_times">المواقيت</string>
-    <string name="tab_adhan">الأذان</string>
     <string name="tab_settings">الإعدادات</string>
     <string name="next_prayer">الصلاة القادمة: %1$s</string>
     <string name="my_position">موقعي</string>
@@ -28,6 +27,8 @@
     <string name="mode_adhan">أذان</string>
     <string name="mode_notification">إشعار</string>
     <string name="mode_silent">بدون</string>
+    <string name="adhan_settings_help">تنبيه كل صلاة والصوت والتجربة.</string>
+    <string name="adhan_settings_open">ضبط الأذان</string>
     <string name="adhan_title">عند دخول وقت كل صلاة</string>
     <string name="sound_title">صوت الأذان</string>
     <string name="sound_default">نغمة منبه الهاتف</string>
@@ -99,6 +100,15 @@
     <string name="source_ibnsunni">ابن السني</string>
     <string name="source_hakim">الحاكم</string>
     <string name="source_tabarani">الطبراني</string>
+    <string name="tab_quran">القرآن</string>
+    <string name="quran_title">القرآن الكريم</string>
+    <string name="quran_resume">متابعة القراءة</string>
+    <string name="quran_page">الصفحة %1$s · الجزء %2$s</string>
+    <string name="surah_details">عدد الآيات %1$s · الصفحة %2$s</string>
+    <string name="surah_heading">سورة %1$s</string>
+    <string name="text_smaller">تصغير النص</string>
+    <string name="text_larger">تكبير النص</string>
+    <string name="quran_source">برواية حفص. النص: مشروع تنزيل (tanzil.net)، CC BY 3.0. صفحات مصحف المدينة.</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>

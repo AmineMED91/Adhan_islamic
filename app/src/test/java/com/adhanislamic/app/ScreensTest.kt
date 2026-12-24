@@ -60,7 +60,8 @@ class ScreensTest {
     @Test
     fun `chaque priere a son mode d'alerte`() {
         open()
-        compose.onNodeWithText("Adhan").performClick()
+        compose.onNodeWithText("Réglages").performClick()
+        compose.onNodeWithText("Régler l'adhan").performClick()
         compose.onAllNodesWithText("Notification").assertCountEquals(5)
         compose.onAllNodesWithText("Notification")[0].performClick()
         assertEquals(AlertMode.NOTIFICATION, settings.value.mode(Prayer.FAJR))
