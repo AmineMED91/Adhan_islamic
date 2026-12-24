@@ -27,6 +27,8 @@ typealias ChangeSettings = ((Settings) -> Settings) -> Unit
 
 private enum class Tab(val label: Int, val icon: Int) {
     TIMES(R.string.tab_times, R.drawable.ic_times),
+    QIBLA(R.string.tab_qibla, R.drawable.ic_qibla),
+    ADHKAR(R.string.tab_adhkar, R.drawable.ic_adhkar),
     ADHAN(R.string.tab_adhan, R.drawable.ic_bell),
     SETTINGS(R.string.tab_settings, R.drawable.ic_settings),
 }
@@ -50,7 +52,7 @@ fun AdhanRoot(settingsFlow: StateFlow<Settings>, change: ChangeSettings) {
                         selected = it == tab,
                         onClick = { tab = it },
                         icon = { Icon(painterResource(it.icon), contentDescription = null) },
-                        label = { Text(stringResource(it.label)) },
+                        label = { Text(stringResource(it.label), maxLines = 1) },
                     )
                 }
             }
@@ -60,6 +62,8 @@ fun AdhanRoot(settingsFlow: StateFlow<Settings>, change: ChangeSettings) {
         Box(Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding())) {
             when (tab) {
                 Tab.TIMES -> TimesScreen(settings)
+                Tab.QIBLA -> QiblaScreen(settings)
+                Tab.ADHKAR -> AdhkarScreen(settings)
                 Tab.ADHAN -> AdhanScreen(settings, change)
                 Tab.SETTINGS -> SettingsScreen(settings, change)
             }

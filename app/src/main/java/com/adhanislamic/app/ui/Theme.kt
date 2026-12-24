@@ -7,11 +7,16 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
+/** Couleurs de la Kaaba, identiques de jour et de nuit. */
+val KaabaBlack = Color(0xFF1B1B1D)
+val KaabaGold = Color(0xFFD9A93A)
+
 private val Light = lightColorScheme(
     primary = Color(0xFF1D5A85),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFD5E6F2),
     onPrimaryContainer = Color(0xFF0D2F49),
+    secondary = Color(0xFF1D5A85),
     secondaryContainer = Color(0xFFD5E6F2),
     onSecondaryContainer = Color(0xFF0D2F49),
     background = Color(0xFFF4F5F1),
@@ -33,6 +38,7 @@ private val Dark = darkColorScheme(
     onPrimary = Color(0xFF0B2B42),
     primaryContainer = Color(0xFF1F435C),
     onPrimaryContainer = Color(0xFFD5E6F2),
+    secondary = Color(0xFF9CCBEB),
     secondaryContainer = Color(0xFF1F435C),
     onSecondaryContainer = Color(0xFFD5E6F2),
     background = Color(0xFF101820),

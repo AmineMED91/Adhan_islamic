@@ -84,6 +84,17 @@ class PrayerCalculatorTest {
     }
 
     @Test
+    fun `la derniere priere commencee peut dater de la veille`() {
+        val schedule = PrayerSchedule(Wilayas.algiers.place, algiers)
+        val times = schedule.on(LocalDate.parse("2027-02-08"))
+        val beforeFajr = times[Prayer.FAJR].minusSeconds(1)
+        assertEquals(Prayer.ISHA, schedule.last(beforeFajr)?.prayer)
+        assertEquals(Prayer.FAJR, schedule.last(times[Prayer.FAJR])?.prayer)
+        assertEquals(times[Prayer.ASR], schedule.last(times[Prayer.ISHA], listOf(Prayer.ASR))?.time)
+        assertNull(schedule.last(beforeFajr, emptyList()))
+    }
+
+    @Test
     fun `dates hegiriennes du calendrier algerien`() {
         assertEquals(HijriDate(1448, 7, 14), HijriDate.of(LocalDate.of(2026, 12, 24)))
         assertEquals(HijriDate(1448, 9, 1), HijriDate.of(LocalDate.of(2027, 2, 8)))

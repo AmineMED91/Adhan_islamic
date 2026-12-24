@@ -69,7 +69,12 @@ fun Help(text: String) {
 }
 
 @Composable
-fun Warning(text: String, action: () -> Unit) {
+fun Warning(text: String, action: () -> Unit) = Notice(text) {
+    Button(onClick = action) { Text(stringResource(R.string.allow)) }
+}
+
+@Composable
+fun Notice(text: String, action: @Composable () -> Unit = {}) {
     Surface(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -77,7 +82,7 @@ fun Warning(text: String, action: () -> Unit) {
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(text, style = MaterialTheme.typography.bodyMedium)
-            Button(onClick = action) { Text(stringResource(R.string.allow)) }
+            action()
         }
     }
 }
