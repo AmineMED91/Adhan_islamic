@@ -1,6 +1,7 @@
 package com.adhanislamic.app
 
 import android.content.Context
+import android.graphics.Paint
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -23,6 +24,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "fr-w411dp-h891dp")
@@ -74,6 +76,14 @@ class QuranTest {
                 assertEquals("sourate ${it.surah.number}", "بسمٱللهٱلرحمنٱلرحيم", letters)
             }
         }
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `la police a un signe distinct pour chaque numero de verset`() {
+        val paint = Paint().apply { typeface = context.resources.getFont(R.font.amiri_quran) }
+        val longest = quran.surahs.maxOf { it.ayahCount }
+        (1..longest).forEach { assertTrue("verset $it", paint.hasGlyph(('\uE000' + it).toString())) }
     }
 
     @Test

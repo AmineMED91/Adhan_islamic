@@ -222,9 +222,10 @@ private fun PageText(page: QuranPage, textSize: Int) {
             if (passage.startsSurah) SurahHeading(passage, style)
             // Espace insécable : le numéro du verset ne passe jamais seul à la ligne.
             val text = remember(passage) {
-                passage.ayahs.joinToString(" ") { "${it.text}\u00A0${ayahMark(it.number)}" }
+                passage.ayahs.joinToString(" ") { "${attachPauseSigns(it.text)}\u00A0${ayahMark(it.number)}" }
             }
-            Text(text, style = style)
+            val spoken = remember(passage) { passage.ayahs.joinToString(" ") { "${it.text} (${it.number})" } }
+            Text(text, Modifier.semantics { contentDescription = spoken }, style = style)
         }
     }
 }
@@ -247,6 +248,11 @@ private fun SurahHeading(passage: Passage, style: TextStyle) {
     passage.basmala?.let { Text(it, Modifier.fillMaxWidth(), style = centered) }
 }
 
-/** Le signe de fin de verset entoure les chiffres qui le suivent. */
-private fun ayahMark(number: Int): String =
-    "\u06DD" + number.toString().map { '\u0660' + (it - '0') }.joinToString("")
+/**
+ * Caractère de notre version d'Amiri Quran qui contient à la fois le signe et le numéro. Certains
+ * téléphones n'assemblent pas le signe U+06DD et ses chiffres (voir tools/number_marks.py).
+ */
+private fun ayahMark(number: Int): Char = '\uE000' + number
+
+/** Le fichier de Tanzil met une espace avant les signes de pause ; le mushaf les écrit sur le mot. */
+private fun attachPauseSigns(text: String): String = text.replace(Regex(" (?=[\u06D6-\u06DB])"), "")

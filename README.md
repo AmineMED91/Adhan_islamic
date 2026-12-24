@@ -38,4 +38,4 @@ Lecture Hafs. `app/src/main/assets/quran-uthmani.txt` est le fichier du [projet 
 
 Contrôle fait à l'ajout : les lettres des 6236 versets sont identiques à celles du texte Hafs du Complexe du Roi Fahd, et le découpage en 604 pages et 30 juz à celui de Tanzil.
 
-`quran-index.json` (noms des sourates, pages, juz) vient de [quran-meta](https://www.npmjs.com/package/quran-meta) (MIT). La police est [Amiri Quran](https://github.com/aliftype/amiri) (OFL 1.1). Leurs licences sont dans `app/src/main/assets/licenses`.
+`quran-index.json` (noms des sourates, pages, juz) vient de [quran-meta](https://www.npmjs.com/package/quran-meta) (MIT). La police est [Amiri Quran](https://github.com/aliftype/amiri) (OFL 1.1), complétée par `tools/number_marks.py` avec un caractère par numéro de verset. Leurs licences sont dans `app/src/main/assets/licenses`.
