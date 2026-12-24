@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adhan Islamic</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Lever du soleil</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="tab_times">Horaires</string>
+    <string name="tab_adhan">Adhan</string>
+    <string name="tab_settings">Réglages</string>
+    <string name="next_prayer">Prochaine prière : %1$s</string>
+    <string name="my_position">Ma position</string>
+    <string name="hijri_date">%1$s %2$s %3$s</string>
+    <string name="welcome_title">Les horaires de prière, même sans connexion</string>
+    <string name="welcome_place">Où êtes-vous ?</string>
+    <string name="welcome_place_help">Votre position reste sur ce téléphone.</string>
+    <string name="use_position">Utiliser ma position</string>
+    <string name="locating">Recherche de votre position…</string>
+    <string name="position_failed">Position introuvable. Activez la localisation ou choisissez votre wilaya.</string>
+    <string name="position_denied">Sans cette autorisation, choisissez votre wilaya dans la liste.</string>
+    <string name="choose_wilaya">Choisir ma wilaya</string>
+    <string name="search_wilaya">Nom ou numéro de wilaya</string>
+    <string name="no_wilaya">Aucune wilaya ne correspond.</string>
+    <string name="start">Commencer</string>
+    <string name="close">Fermer</string>
+    <string name="mode_adhan">Adhan</string>
+    <string name="mode_notification">Notification</string>
+    <string name="mode_silent">Aucun</string>
+    <string name="adhan_title">À l\'heure de chaque prière</string>
+    <string name="sound_title">Son de l\'adhan</string>
+    <string name="sound_default">Sonnerie d\'alarme du téléphone</string>
+    <string name="sound_builtin">Adhan de l\'application</string>
+    <string name="sound_custom">Fichier choisi sur le téléphone</string>
+    <string name="choose_file">Choisir un fichier</string>
+    <string name="remove_file">Retirer le fichier</string>
+    <string name="play_in_silent">Sonner aussi en mode silencieux</string>
+    <string name="play_in_silent_help">Sinon, l\'adhan devient une simple notification quand le téléphone est en silencieux ou en vibreur.</string>
+    <string name="test_title">Vérifier l\'adhan</string>
+    <string name="test_now">Écouter</string>
+    <string name="test_soon">Essai dans 1 minute</string>
+    <string name="test_soon_help">Verrouillez le téléphone : l\'adhan doit sonner dans une minute.</string>
+    <string name="stop_adhan">Arrêter l\'adhan</string>
+    <string name="exact_blocked">L\'adhan peut sonner en retard : Android bloque les alarmes exactes.</string>
+    <string name="notifications_blocked">Les notifications sont bloquées : vous ne verrez pas l\'annonce des prières.</string>
+    <string name="allow">Autoriser</string>
+    <string name="place_title">Lieu</string>
+    <string name="language_title">Langue</string>
+    <string name="adjust_title">Corriger les horaires</string>
+    <string name="adjust_help">En minutes, pour suivre l\'horaire de votre mosquée.</string>
+    <string name="minutes">%1$s min</string>
+    <string name="hijri_title">Date hégirienne</string>
+    <string name="days">%1$s j</string>
+    <string name="decrease">Diminuer</string>
+    <string name="increase">Augmenter</string>
+    <string name="battery_title">Batterie</string>
+    <string name="battery_help">Sur certains téléphones, l\'économie de batterie bloque l\'adhan. Retirez l\'application de la liste optimisée.</string>
+    <string name="battery_open">Ouvrir le réglage</string>
+    <string name="about">Horaires calculés par l\'application, sans lien officiel avec le ministère des Affaires religieuses. Coordonnées des villes : GeoNames (CC BY 4.0).</string>
+    <string name="notification_title">C\'est l\'heure : %1$s</string>
+    <string name="notification_test">Essai de l\'adhan</string>
+    <string name="channel_adhan">Adhan</string>
+    <string name="channel_prayer">Annonce des prières</string>
+    <string-array name="hijri_months">
+        <item>Mouharram</item>
+        <item>Safar</item>
+        <item>Rabia al-awal</item>
+        <item>Rabia ath-thani</item>
+        <item>Joumada al-oula</item>
+        <item>Joumada ath-thania</item>
+        <item>Rajab</item>
+        <item>Chaabane</item>
+        <item>Ramadan</item>
+        <item>Chawwal</item>
+        <item>Dhou al-qiʿda</item>
+        <item>Dhou al-hijja</item>
+    </string-array>
+</resources>

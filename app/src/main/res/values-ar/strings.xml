@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أذان إسلامي</string>
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="tab_times">المواقيت</string>
+    <string name="tab_adhan">الأذان</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="next_prayer">الصلاة القادمة: %1$s</string>
+    <string name="my_position">موقعي</string>
+    <string name="hijri_date">%1$s %2$s %3$s هـ</string>
+    <string name="welcome_title">مواقيت الصلاة، حتى بدون إنترنت</string>
+    <string name="welcome_place">أين أنت؟</string>
+    <string name="welcome_place_help">يبقى موقعك محفوظا على هذا الهاتف فقط.</string>
+    <string name="use_position">استعمال موقعي</string>
+    <string name="locating">جار تحديد موقعك…</string>
+    <string name="position_failed">تعذر تحديد الموقع. فعّل خدمة الموقع أو اختر ولايتك.</string>
+    <string name="position_denied">بدون هذا الإذن، اختر ولايتك من القائمة.</string>
+    <string name="choose_wilaya">اختيار ولايتي</string>
+    <string name="search_wilaya">اسم الولاية أو رقمها</string>
+    <string name="no_wilaya">لا توجد ولاية مطابقة.</string>
+    <string name="start">ابدأ</string>
+    <string name="close">إغلاق</string>
+    <string name="mode_adhan">أذان</string>
+    <string name="mode_notification">إشعار</string>
+    <string name="mode_silent">بدون</string>
+    <string name="adhan_title">عند دخول وقت كل صلاة</string>
+    <string name="sound_title">صوت الأذان</string>
+    <string name="sound_default">نغمة منبه الهاتف</string>
+    <string name="sound_builtin">أذان التطبيق</string>
+    <string name="sound_custom">ملف مختار من الهاتف</string>
+    <string name="choose_file">اختيار ملف</string>
+    <string name="remove_file">إزالة الملف</string>
+    <string name="play_in_silent">تشغيل الأذان في الوضع الصامت</string>
+    <string name="play_in_silent_help">وإلا يتحول الأذان إلى إشعار فقط عندما يكون الهاتف في الوضع الصامت أو الاهتزاز.</string>
+    <string name="test_title">اختبار الأذان</string>
+    <string name="test_now">استماع</string>
+    <string name="test_soon">تجربة بعد دقيقة</string>
+    <string name="test_soon_help">أقفل الهاتف: يجب أن يُسمع الأذان بعد دقيقة.</string>
+    <string name="stop_adhan">إيقاف الأذان</string>
+    <string name="exact_blocked">قد يتأخر الأذان: أندرويد يمنع المنبهات الدقيقة.</string>
+    <string name="notifications_blocked">الإشعارات محظورة: لن يظهر لك تنبيه الصلاة.</string>
+    <string name="allow">السماح</string>
+    <string name="place_title">المكان</string>
+    <string name="language_title">اللغة</string>
+    <string name="adjust_title">تصحيح المواقيت</string>
+    <string name="adjust_help">بالدقائق، لمطابقة توقيت مسجدك.</string>
+    <string name="minutes">%1$s د</string>
+    <string name="hijri_title">التاريخ الهجري</string>
+    <string name="days">%1$s ي</string>
+    <string name="decrease">إنقاص</string>
+    <string name="increase">زيادة</string>
+    <string name="battery_title">البطارية</string>
+    <string name="battery_help">في بعض الهواتف، يمنع توفير البطارية تشغيل الأذان. أزل التطبيق من قائمة التحسين.</string>
+    <string name="battery_open">فتح الإعداد</string>
+    <string name="about">يحسب التطبيق المواقيت بنفسه، ولا تربطه صفة رسمية بوزارة الشؤون الدينية والأوقاف. إحداثيات المدن: GeoNames (CC BY 4.0).</string>
+    <string name="notification_title">حان وقت صلاة %1$s</string>
+    <string name="notification_test">تجربة الأذان</string>
+    <string name="channel_adhan">الأذان</string>
+    <string name="channel_prayer">تنبيه أوقات الصلاة</string>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الثاني</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الثانية</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+</resources>
