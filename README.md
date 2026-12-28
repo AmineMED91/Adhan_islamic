@@ -18,7 +18,7 @@ Il faut un JDK 17 ou plus récent et le SDK Android 36 (Android Studio l'install
 - `app/qibla` : boussole du téléphone.
 - `app/adhkar` : textes et compteurs des adhkar.
 - `app/quran` : lecture du texte et de la dernière page lue.
-- `app/wird` : portion quotidienne du Coran, doua et hadith du jour, et leur avancement ; le rappel est dans `app/alarm`.
+- `app/wird` : portion quotidienne du Coran, doua et hadith du jour, wirds personnels, et leur avancement ; le rappel est dans `app/alarm`.
 - `app/widget` : widgets de l'écran d'accueil.
 - `app/ui` : écrans en Jetpack Compose.
 

@@ -14,15 +14,20 @@ import com.adhanislamic.app.MainActivity
 import com.adhanislamic.app.R
 import com.adhanislamic.app.label
 import com.adhanislamic.app.localized
+import com.adhanislamic.app.personalText
 import com.adhanislamic.app.remainingText
+import com.adhanislamic.app.wird.PersonalWird
 import com.adhanislamic.app.wird.Wird
 import com.adhanislamic.core.Prayer
+import com.adhanislamic.core.PrayerEvent
 import java.time.Duration
+import java.time.Instant
 import java.time.ZonedDateTime
 
 object Notifications {
     const val PRAYER_ID = 1
     const val WIRD_ID = 2
+    const val PRAYER_WIRD_ID = 3
     private const val CHANNEL_ADHAN = "adhan"
     private const val CHANNEL_PRAYER = "prayer"
     private const val CHANNEL_WIRD = "wird"
@@ -71,33 +76,52 @@ object Notifications {
     fun finished(context: Context, prayer: Prayer?): Notification =
         base(context, CHANNEL_ADHAN, prayer).setAutoCancel(true).setOnlyAlertOnce(true).build()
 
-    @SuppressLint("MissingPermission") // Sans autorisation, Android ignore l'appel.
     fun remindWird(context: Context, wird: Wird) {
         val text = context.inAppLanguage()
-        val remaining = remainingText(text.resources, wird)
-        val open = PendingIntent.getActivity(
-            context, 0, MainActivity.wirdIntent(context), PendingIntent.FLAG_IMMUTABLE,
-        )
-        val done = PendingIntent.getBroadcast(
-            context, 0, WirdReceiver.doneIntent(context), PendingIntent.FLAG_IMMUTABLE,
-        )
         // Demain, la portion ne sera plus la même : le rappel du jour s'efface à minuit.
         val now = ZonedDateTime.now()
         val midnight = now.toLocalDate().plusDays(1).atStartOfDay(now.zone)
+        remind(
+            context, WIRD_ID, text.getString(R.string.wird_notification), remainingText(text.resources, wird),
+            WirdReceiver.doneIntent(context), Duration.between(now, midnight),
+        )
+    }
+
+    fun remindPrayerWird(context: Context, prayer: PrayerEvent, remaining: List<PersonalWird>) {
+        val text = context.inAppLanguage()
+        val settings = (context.applicationContext as AdhanApp).settings.settings.value
+        val next = checkNotNull(settings.schedule().next(prayer.time)).time
+        remind(
+            context, PRAYER_WIRD_ID, text.getString(R.string.personal_notification, text.getString(prayer.prayer.label)),
+            personalText(remaining, PersonalWird.period(prayer.time)),
+            WirdReceiver.doneAfterPrayerIntent(context), Duration.between(Instant.now(), next),
+        )
+    }
+
+    @SuppressLint("MissingPermission") // Sans autorisation, Android ignore l'appel.
+    private fun remind(
+        context: Context, id: Int, title: String, remaining: String, doneIntent: Intent, timeout: Duration,
+    ) {
+        val open = PendingIntent.getActivity(
+            context, 0, MainActivity.wirdIntent(context), PendingIntent.FLAG_IMMUTABLE,
+        )
+        val done = PendingIntent.getBroadcast(context, 0, doneIntent, PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(context, CHANNEL_WIRD)
             .setSmallIcon(R.drawable.ic_quran)
-            .setContentTitle(text.getString(R.string.wird_notification))
+            .setContentTitle(title)
             .setContentText(remaining)
             .setStyle(NotificationCompat.BigTextStyle().bigText(remaining))
             .setContentIntent(open)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setTimeoutAfter(Duration.between(now, midnight).toMillis())
-            .addAction(0, text.getString(R.string.wird_done), done)
+            .setTimeoutAfter(timeout.toMillis())
+            .addAction(0, context.inAppLanguage().getString(R.string.wird_done), done)
             .build()
-        NotificationManagerCompat.from(context).notify(WIRD_ID, notification)
+        NotificationManagerCompat.from(context).notify(id, notification)
     }
 
     fun cancelWird(context: Context) = NotificationManagerCompat.from(context).cancel(WIRD_ID)
+
+    fun cancelPrayerWird(context: Context) = NotificationManagerCompat.from(context).cancel(PRAYER_WIRD_ID)
 
     private fun base(context: Context, channel: String, prayer: Prayer?): NotificationCompat.Builder {
         val text = context.inAppLanguage()

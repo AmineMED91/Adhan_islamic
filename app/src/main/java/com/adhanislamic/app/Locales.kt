@@ -6,6 +6,7 @@ import android.content.res.Resources
 import androidx.annotation.StringRes
 import com.adhanislamic.app.data.Language
 import com.adhanislamic.app.data.Settings
+import com.adhanislamic.app.wird.PersonalWird
 import com.adhanislamic.app.wird.Wird
 import com.adhanislamic.app.wird.WirdPart
 import com.adhanislamic.core.HijriDate
@@ -64,11 +65,20 @@ fun portionText(resources: Resources, pages: IntRange): String =
     }
 
 /** Ce qu'il reste à terminer aujourd'hui, par exemple « Coran, pages 3 à 7 · Doua du jour ». */
-fun remainingText(resources: Resources, wird: Wird): String =
-    WirdPart.entries.filter { it in wird.remaining }.joinToString(" · ") {
+fun remainingText(resources: Resources, wird: Wird): String {
+    val parts = WirdPart.entries.filter { it in wird.remaining }.map {
         when (it) {
             WirdPart.QURAN -> portionText(resources, wird.portion)
             WirdPart.DUA -> resources.getString(R.string.wird_dua)
             WirdPart.HADITH -> resources.getString(R.string.wird_hadith)
         }
     }
+    val personal = personalText(wird.remainingPersonal, wird.dayPeriod)
+    return (parts + personal).filter { it.isNotEmpty() }.joinToString(" · ")
+}
+
+/** Par exemple « سبحان الله 40/100 ». Les caractères invisibles isolent chaque texte, arabe ou français. */
+fun personalText(items: List<PersonalWird>, period: Long): String = items.joinToString(" · ") {
+    val text = if (it.text.length > 60) it.text.take(60) + "…" else it.text
+    "\u2068$text\u2069 \u200E${it.recitedIn(period)}/${it.count}"
+}

@@ -143,6 +143,24 @@
     <string name="wird_hadith">Hadith du jour</string>
     <string name="wird_hadith_choice">Un hadith du Prophète ﷺ chaque jour</string>
     <string name="wird_hadith_source">%1$s. Quarante hadiths d\'an-Nawawi, n° %2$s</string>
+    <string name="personal_title">Mes wirds personnels</string>
+    <string name="personal_help">Écrivez votre propre wird et le nombre de récitations, par exemple 100 fois la prière sur le Prophète ﷺ.</string>
+    <string name="personal_add">Ajouter un wird</string>
+    <string name="personal_edit">Modifier</string>
+    <string name="personal_delete">Supprimer ce wird</string>
+    <string name="personal_form">Wird personnel</string>
+    <string name="personal_text">Texte</string>
+    <string name="personal_text_label">Ce que vous récitez</string>
+    <string name="personal_suggestions">Ou choisissez une formule :</string>
+    <string name="personal_count">Nombre de fois</string>
+    <string name="personal_count_label">Récitations</string>
+    <string name="personal_when">Quand</string>
+    <string name="personal_daily">Chaque jour</string>
+    <string name="personal_each_prayer">Après chaque prière</string>
+    <string name="personal_after">Après la prière : %1$s</string>
+    <string name="personal_remind">Me le rappeler %1$s min après l\'adhan</string>
+    <string name="personal_daily_help">Rappel à %1$s, avec le reste du wird.</string>
+    <string name="personal_notification">Votre wird après la prière : %1$s</string>
     <string-array name="hijri_months">
         <item>Mouharram</item>
         <item>Safar</item>

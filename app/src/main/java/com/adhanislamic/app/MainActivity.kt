@@ -53,6 +53,7 @@ class MainActivity : ComponentActivity() {
         val before = store.settings.value.language
         store.update(transform)
         PrayerAlarms(this).scheduleNext()
+        WirdReminder.refresh(this)
         PrayerWidgets.refresh(this)
         if (store.settings.value.language != before) {
             Notifications.createChannels(this)

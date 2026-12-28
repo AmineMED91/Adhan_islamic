@@ -143,6 +143,24 @@
     <string name="wird_hadith">حديث اليوم</string>
     <string name="wird_hadith_choice">حديث من أحاديث النبي ﷺ كل يوم</string>
     <string name="wird_hadith_source">%1$s. الأربعون النووية، رقم %2$s</string>
+    <string name="personal_title">أورادي الخاصة</string>
+    <string name="personal_help">اكتب وِردك الخاص وعدد مرات تكراره، مثل الصلاة على النبي ﷺ 100 مرة.</string>
+    <string name="personal_add">إضافة وِرد</string>
+    <string name="personal_edit">تعديل</string>
+    <string name="personal_delete">حذف هذا الوِرد</string>
+    <string name="personal_form">وِرد خاص</string>
+    <string name="personal_text">النص</string>
+    <string name="personal_text_label">ما تقرؤه</string>
+    <string name="personal_suggestions">أو اختر صيغة:</string>
+    <string name="personal_count">عدد المرات</string>
+    <string name="personal_count_label">التكرار</string>
+    <string name="personal_when">متى</string>
+    <string name="personal_daily">كل يوم</string>
+    <string name="personal_each_prayer">بعد كل صلاة</string>
+    <string name="personal_after">بعد صلاة: %1$s</string>
+    <string name="personal_remind">تذكيري بعد الأذان بـ %1$s دقيقة</string>
+    <string name="personal_daily_help">التذكير على %1$s مع بقية الوِرد.</string>
+    <string name="personal_notification">وِردك بعد صلاة: %1$s</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>

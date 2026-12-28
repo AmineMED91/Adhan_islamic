@@ -9,13 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -35,10 +33,10 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.adhanislamic.app.R
 import com.adhanislamic.app.data.Language
+import com.adhanislamic.app.data.Settings
 import com.adhanislamic.app.portionText
 import com.adhanislamic.app.quran.PAGE_COUNT
 import com.adhanislamic.app.quran.Quran
@@ -49,16 +47,19 @@ import com.adhanislamic.app.wird.ayahs
 import com.adhanislamic.app.wird.duaOf
 import com.adhanislamic.app.wird.loadHadiths
 import com.adhanislamic.app.wird.of
+import java.time.Instant
 import java.time.LocalTime
 
 typealias ChangeWird = ((Wird) -> Wird) -> Unit
 
 private const val MAX_PAGES = 60
 
+private const val NEW = 0L
+
 /** Carte en tête de l'onglet Coran. */
 @Composable
 fun WirdCard(wird: Wird, onOpen: () -> Unit) {
-    val finished = wird.active && wird.remaining.isEmpty()
+    val finished = wird.active && wird.isDayDone
     val colors = MaterialTheme.colorScheme
     Surface(
         onClick = onOpen,
@@ -71,6 +72,7 @@ fun WirdCard(wird: Wird, onOpen: () -> Unit) {
             Text(
                 when {
                     !wird.active -> stringResource(R.string.wird_invite)
+                    !wird.hasDaily -> stringResource(R.string.personal_each_prayer)
                     finished -> stringResource(R.string.wird_finished)
                     else -> stringResource(R.string.wird_remaining, remainingText(LocalResources.current, wird))
                 },
@@ -84,47 +86,78 @@ fun WirdCard(wird: Wird, onOpen: () -> Unit) {
 fun WirdScreen(
     wird: Wird,
     quran: Quran,
-    language: Language,
+    settings: Settings,
     change: ChangeWird,
     onRead: () -> Unit,
     onBack: () -> Unit,
 ) {
+    val schedule = remember(settings) { settings.schedule() }
+    val lastPrayer = { checkNotNull(schedule.last(Instant.now())) }
     var editing by rememberSaveable { mutableStateOf(!wird.active) }
-    val close = { if (editing && wird.active) editing = false else onBack() }
+    // Wird personnel ouvert dans le formulaire ; NEW pour une création.
+    var form by rememberSaveable { mutableStateOf<Long?>(null) }
+    val openForm = { id: Long? -> form = id ?: NEW }
+    val close = {
+        when {
+            form != null -> form = null
+            editing && wird.active -> editing = false
+            else -> onBack()
+        }
+    }
     BackHandler(onBack = close)
     // Chaque vue garde son propre défilement : le wird enregistré s'ouvre en haut.
-    key(editing) {
+    key(editing, form) {
         ScreenColumn {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = close) {
                     Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
                 }
-                Text(stringResource(R.string.wird_title), style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    stringResource(if (form == null) R.string.wird_title else R.string.personal_form),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
             }
-            if (editing) {
-                WirdSetup(wird) { transform ->
-                    change(transform)
+            when {
+                form != null -> PersonalWirdForm(wird.personal.find { it.id == form }, wird, change) {
+                    form = null
                     editing = false
                 }
-                if (wird.active) {
-                    TextButton(
-                        onClick = {
-                            change { it.copy(active = false) }
-                            onBack()
-                        },
-                    ) { Text(stringResource(R.string.wird_stop)) }
+                editing -> {
+                    if (!wird.active) PersonalWirds(wird, lastPrayer, change, openForm)
+                    WirdSetup(wird) { transform ->
+                        change(transform)
+                        editing = false
+                    }
+                    if (wird.active) {
+                        TextButton(
+                            onClick = {
+                                change { it.copy(active = false) }
+                                onBack()
+                            },
+                        ) { Text(stringResource(R.string.wird_stop)) }
+                    }
                 }
-            } else {
-                WirdToday(wird, quran, language, change, onRead)
-                OutlinedButton(onClick = { editing = true }) { Text(stringResource(R.string.wird_edit)) }
+                else -> {
+                    WirdToday(wird, quran, settings.language, change, onRead) {
+                        PersonalWirds(wird, lastPrayer, change, openForm)
+                    }
+                    OutlinedButton(onClick = { editing = true }) { Text(stringResource(R.string.wird_edit)) }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun WirdToday(wird: Wird, quran: Quran, language: Language, change: ChangeWird, onRead: () -> Unit) {
-    if (wird.remaining.isEmpty()) {
+private fun WirdToday(
+    wird: Wird,
+    quran: Quran,
+    language: Language,
+    change: ChangeWird,
+    onRead: () -> Unit,
+    personal: @Composable () -> Unit,
+) {
+    if (wird.hasDaily && wird.isDayDone) {
         Text(stringResource(R.string.wird_finished), style = MaterialTheme.typography.titleMedium)
     }
     if (WirdPart.QURAN in wird.parts) {
@@ -138,6 +171,7 @@ private fun WirdToday(wird: Wird, quran: Quran, language: Language, change: Chan
             DoneSwitch(wird, WirdPart.QURAN, change)
         }
     }
+    personal()
     if (WirdPart.DUA in wird.parts) {
         Section(stringResource(R.string.wird_dua)) {
             val dua = remember(wird.date) { duaOf(wird.date) }
@@ -165,7 +199,7 @@ private fun WirdToday(wird: Wird, quran: Quran, language: Language, change: Chan
             DoneSwitch(wird, WirdPart.HADITH, change)
         }
     }
-    Help(stringResource(R.string.wird_reminder_at, wird.reminder.toString()))
+    if (wird.hasDaily) Help(stringResource(R.string.wird_reminder_at, wird.reminder.toString()))
 }
 
 @Composable
@@ -173,7 +207,7 @@ private fun DoneSwitch(wird: Wird, part: WirdPart, change: ChangeWird) =
     SwitchRow(stringResource(R.string.wird_done), part in wird.done) { done -> change { it.mark(part, done) } }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange)
             .padding(vertical = 4.dp),
@@ -204,15 +238,10 @@ private fun WirdSetup(wird: Wird, onSave: ChangeWird) {
             Stepper(stringResource(R.string.wird_pages), pages, unit = null, 1..MAX_PAGES) { pages = it }
             Choice(listOf(1, 2, 5, 10, 20).map { it to it.toString() }, pages) { pages = it }
             Help(stringResource(R.string.wird_pages_help, ((PAGE_COUNT + pages - 1) / pages).toString()))
-            OutlinedTextField(
-                value = start,
-                onValueChange = { text -> start = text.filter { it in '0'..'9' }.take(3) },
-                label = { Text(stringResource(R.string.wird_start)) },
-                isError = startPage == null,
-                supportingText = { Text(stringResource(R.string.wird_start_help, PAGE_COUNT.toString())) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            )
+            NumberField(
+                start, stringResource(R.string.wird_start), startPage != null, 3,
+                help = stringResource(R.string.wird_start_help, PAGE_COUNT.toString()),
+            ) { start = it }
         }
     }
     Section(stringResource(R.string.wird_dua)) {
@@ -244,6 +273,6 @@ private fun WirdSetup(wird: Wird, onSave: ChangeWird) {
                 ).startAt(startPage ?: it.startPage)
             }
         },
-        enabled = parts.isNotEmpty() && (!quran || startPage != null),
+        enabled = (parts.isNotEmpty() || wird.personal.isNotEmpty()) && (!quran || startPage != null),
     ) { Text(stringResource(R.string.wird_save)) }
 }

@@ -109,7 +109,7 @@ fun QuranScreen(settings: Settings, wirdRequested: Boolean = false, onWirdOpened
     when {
         quran == null -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
         page == null && wirdOpened -> WirdScreen(
-            wird, quran, settings.language, ::changeWird,
+            wird, quran, settings, ::changeWird,
             // Reprend au milieu de la portion si la lecture a été interrompue.
             onRead = { opened = store.page?.takeIf { it in wird.portion } ?: wird.portion.first },
             onBack = { wirdOpened = false },

@@ -3,6 +3,7 @@ package com.adhanislamic.app.wird
 import com.adhanislamic.app.quran.Ayah
 import com.adhanislamic.app.quran.PAGE_COUNT
 import com.adhanislamic.app.quran.Quran
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -20,11 +21,27 @@ data class Wird(
     val done: Set<WirdPart> = emptySet(),
     /** Dernière page lue le jour [date] ; fixée à la fin de la lecture, même si [pages] change ensuite. */
     val readTo: Int? = null,
+    val personal: List<PersonalWird> = emptyList(),
+    /** Rappel des wirds personnels à faire après chaque prière. */
+    val prayerReminder: Boolean = true,
 ) {
     val portion: IntRange
         get() = startPage..(readTo ?: minOf(startPage + pages - 1, PAGE_COUNT))
 
     val remaining: Set<WirdPart> get() = if (active) parts - done else emptySet()
+
+    val dayPeriod: Long get() = PersonalWird.period(date)
+
+    val remainingPersonal: List<PersonalWird>
+        get() = if (active) personal.filter { !it.afterPrayer && !it.isDone(dayPeriod) } else emptyList()
+
+    /** Faux quand il n'y a que des wirds à faire après les prières. */
+    val hasDaily: Boolean get() = active && (parts.isNotEmpty() || personal.any { !it.afterPrayer })
+
+    val isDayDone: Boolean get() = remaining.isEmpty() && remainingPersonal.isEmpty()
+
+    fun remainingAfter(prayer: Instant): List<PersonalWird> =
+        if (active) personal.filter { it.afterPrayer && !it.isDone(PersonalWird.period(prayer)) } else emptyList()
 
     /** Un nouveau jour avance dans le Coran seulement si la portion précédente a été lue. */
     fun on(today: LocalDate): Wird = when {
@@ -38,7 +55,14 @@ data class Wird(
         return if (part == WirdPart.QURAN) next.copy(readTo = if (finished) portion.last else null) else next
     }
 
-    fun finish(): Wird = remaining.fold(this) { wird, part -> wird.mark(part, finished = true) }
+    fun finish(): Wird = remaining.fold(finish(remainingPersonal, dayPeriod)) { wird, part ->
+        wird.mark(part, finished = true)
+    }
+
+    fun finishAfter(prayer: Instant): Wird = finish(remainingAfter(prayer), PersonalWird.period(prayer))
+
+    private fun finish(items: List<PersonalWird>, period: Long): Wird =
+        items.fold(this) { wird, item -> wird.recite(item.id, period, item.count) }
 
     fun startAt(page: Int): Wird =
         if (page == startPage) this else copy(startPage = page, readTo = null, done = done - WirdPart.QURAN)
@@ -48,7 +72,7 @@ data class Wird(
         if (!active) return null
         val today = now.toLocalDate()
         val time = today.atTime(reminder).atZone(now.zone)
-        val stillToday = time > now && on(today).remaining.isNotEmpty()
+        val stillToday = time > now && !on(today).isDayDone
         return if (stillToday) time else today.plusDays(1).atTime(reminder).atZone(now.zone)
     }
 }

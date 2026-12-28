@@ -40,6 +40,8 @@ class WirdStore(context: Context) {
             date = LocalDate.ofEpochDay(preferences.getLong("date", 0)),
             done = parts("done") ?: defaults.done,
             readTo = preferences.getInt("read_to", 0).takeIf { it > 0 },
+            personal = preferences.getString("personal", null)?.let(::readPersonalWirds).orEmpty(),
+            prayerReminder = preferences.getBoolean("prayer_reminder", true),
         )
     }
 
@@ -52,5 +54,7 @@ class WirdStore(context: Context) {
         putLong("date", wird.date.toEpochDay())
         putStringSet("done", wird.done.map { it.name }.toSet())
         putInt("read_to", wird.readTo ?: 0)
+        putString("personal", wird.personal.toJson())
+        putBoolean("prayer_reminder", wird.prayerReminder)
     }
 }
