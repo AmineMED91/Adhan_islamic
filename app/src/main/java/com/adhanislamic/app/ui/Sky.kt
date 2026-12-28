@@ -8,8 +8,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.adhanislamic.app.R
 import com.adhanislamic.core.Prayer
 import com.adhanislamic.core.PrayerTimes
 import java.time.Duration
@@ -17,24 +19,32 @@ import java.time.Instant
 import kotlin.math.PI
 import kotlin.math.cos
 
-/** Couleurs du ciel au moment de la journée ; assez sombres pour un texte blanc. */
-fun skyAt(now: Instant, times: PrayerTimes): Brush {
-    val colors = when {
-        now < times[Prayer.FAJR] -> NIGHT
-        now < times[Prayer.SUNRISE] -> DAWN
-        now < times[Prayer.ASR] -> DAY
-        now < times[Prayer.MAGHRIB] -> GOLDEN
-        now < times[Prayer.ISHA] -> DUSK
-        else -> NIGHT
+/** Moments du ciel ; couleurs assez sombres pour un texte blanc. */
+enum class SkyPeriod(val top: Int, val bottom: Int, val background: Int) {
+    NIGHT(R.color.sky_night_top, R.color.sky_night_bottom, R.drawable.widget_sky_night),
+    DAWN(R.color.sky_dawn_top, R.color.sky_dawn_bottom, R.drawable.widget_sky_dawn),
+    DAY(R.color.sky_day_top, R.color.sky_day_bottom, R.drawable.widget_sky_day),
+    GOLDEN(R.color.sky_golden_top, R.color.sky_golden_bottom, R.drawable.widget_sky_golden),
+    DUSK(R.color.sky_dusk_top, R.color.sky_dusk_bottom, R.drawable.widget_sky_dusk);
+
+    companion object {
+        fun at(now: Instant, times: PrayerTimes): SkyPeriod = when {
+            now < times[Prayer.FAJR] -> NIGHT
+            now < times[Prayer.SUNRISE] -> DAWN
+            now < times[Prayer.ASR] -> DAY
+            now < times[Prayer.MAGHRIB] -> GOLDEN
+            now < times[Prayer.ISHA] -> DUSK
+            else -> NIGHT
+        }
     }
-    return Brush.verticalGradient(colors)
 }
 
-private val NIGHT = listOf(Color(0xFF0D182E), Color(0xFF27405F))
-private val DAWN = listOf(Color(0xFF1C2B52), Color(0xFF8E5566))
-private val DAY = listOf(Color(0xFF17588A), Color(0xFF357FAE))
-private val GOLDEN = listOf(Color(0xFF4B4058), Color(0xFFA0622A))
-private val DUSK = listOf(Color(0xFF2B2149), Color(0xFF984455))
+@Composable
+fun skyAt(now: Instant, times: PrayerTimes): Brush {
+    val period = SkyPeriod.at(now, times)
+    return Brush.verticalGradient(listOf(colorResource(period.top), colorResource(period.bottom)))
+}
+
 private val SUN = Color(0xFFFFD58A)
 
 /**

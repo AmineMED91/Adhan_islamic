@@ -18,6 +18,7 @@ Il faut un JDK 17 ou plus récent et le SDK Android 36 (Android Studio l'install
 - `app/qibla` : boussole du téléphone.
 - `app/adhkar` : textes et compteurs des adhkar.
 - `app/quran` : lecture du texte et de la dernière page lue.
+- `app/widget` : widgets de l'écran d'accueil.
 - `app/ui` : écrans en Jetpack Compose.
 
 ## Son de l'adhan

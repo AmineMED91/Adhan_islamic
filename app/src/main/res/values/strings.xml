@@ -109,6 +109,12 @@
     <string name="text_smaller">Réduire le texte</string>
     <string name="text_larger">Agrandir le texte</string>
     <string name="quran_source">Lecture Hafs. Texte : projet Tanzil (tanzil.net), CC BY 3.0. Pages du mushaf de Médine.</string>
+    <string name="widget_title">Widgets de l\'écran d\'accueil</string>
+    <string name="widget_help">Choisissez un widget à ajouter. Si rien ne se passe, appuyez longuement sur l\'écran d\'accueil, puis ouvrez Widgets.</string>
+    <string name="widget_next">Prochaine prière</string>
+    <string name="widget_day">Horaires du jour</string>
+    <string name="widget_next_description">La prochaine prière, avec le temps restant</string>
+    <string name="widget_day_description">Les cinq prières du jour et la date hégirienne</string>
     <string-array name="hijri_months">
         <item>Mouharram</item>
         <item>Safar</item>

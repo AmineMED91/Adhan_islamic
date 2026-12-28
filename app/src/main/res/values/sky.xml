@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sky_night_top">#0D182E</color>
+    <color name="sky_night_bottom">#27405F</color>
+    <color name="sky_dawn_top">#1C2B52</color>
+    <color name="sky_dawn_bottom">#8E5566</color>
+    <color name="sky_day_top">#17588A</color>
+    <color name="sky_day_bottom">#357FAE</color>
+    <color name="sky_golden_top">#4B4058</color>
+    <color name="sky_golden_bottom">#A0622A</color>
+    <color name="sky_dusk_top">#2B2149</color>
+    <color name="sky_dusk_bottom">#984455</color>
+</resources>

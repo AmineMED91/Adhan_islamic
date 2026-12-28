@@ -27,8 +27,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -39,12 +39,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.adhanislamic.app.R
 import com.adhanislamic.app.clock
-import com.adhanislamic.app.data.Language
 import com.adhanislamic.app.data.Settings
+import com.adhanislamic.app.hijriText
 import com.adhanislamic.app.label
-import com.adhanislamic.core.HijriDate
+import com.adhanislamic.app.placeName
 import com.adhanislamic.core.Prayer
-import com.adhanislamic.core.Wilayas
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -153,14 +152,7 @@ private fun countdown(left: Duration): String =
     String.format(Locale.ROOT, "%02d:%02d:%02d", left.toHours(), left.toMinutes() % 60, left.seconds % 60)
 
 @Composable
-fun Settings.placeName(): String {
-    val wilaya = wilayaCode?.let(Wilayas::find) ?: Wilayas.nearest(place)
-    return when {
-        wilaya == null -> stringResource(R.string.my_position)
-        language == Language.ARABIC -> wilaya.arabic
-        else -> wilaya.french
-    }
-}
+fun Settings.placeName(): String = placeName(LocalResources.current)
 
 @Composable
 private fun dateLine(date: LocalDate, settings: Settings): String {
@@ -170,8 +162,4 @@ private fun dateLine(date: LocalDate, settings: Settings): String {
 }
 
 @Composable
-fun hijriText(date: LocalDate, offset: Int): String {
-    val hijri = HijriDate.of(date, offset)
-    val month = stringArrayResource(R.array.hijri_months)[hijri.month - 1]
-    return stringResource(R.string.hijri_date, hijri.day.toString(), month, hijri.year.toString())
-}
+fun hijriText(date: LocalDate, offset: Int): String = hijriText(LocalResources.current, date, offset)

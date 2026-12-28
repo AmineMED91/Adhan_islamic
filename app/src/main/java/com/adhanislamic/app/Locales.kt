@@ -2,10 +2,15 @@ package com.adhanislamic.app
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import androidx.annotation.StringRes
 import com.adhanislamic.app.data.Language
+import com.adhanislamic.app.data.Settings
+import com.adhanislamic.core.HijriDate
 import com.adhanislamic.core.Prayer
+import com.adhanislamic.core.Wilayas
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -33,3 +38,18 @@ val Prayer.label: Int
 private val hourFormat = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
 
 fun Instant.clock(zone: ZoneId): String = atZone(zone).format(hourFormat)
+
+fun Settings.placeName(resources: Resources): String {
+    val wilaya = wilayaCode?.let(Wilayas::find) ?: Wilayas.nearest(place)
+    return when {
+        wilaya == null -> resources.getString(R.string.my_position)
+        language == Language.ARABIC -> wilaya.arabic
+        else -> wilaya.french
+    }
+}
+
+fun hijriText(resources: Resources, date: LocalDate, offset: Int): String {
+    val hijri = HijriDate.of(date, offset)
+    val month = resources.getStringArray(R.array.hijri_months)[hijri.month - 1]
+    return resources.getString(R.string.hijri_date, hijri.day.toString(), month, hijri.year.toString())
+}

@@ -10,6 +10,7 @@ import com.adhanislamic.app.alarm.PrayerAlarms
 import com.adhanislamic.app.data.Settings
 import com.adhanislamic.app.ui.AdhanRoot
 import com.adhanislamic.app.ui.AdhanTheme
+import com.adhanislamic.app.widget.PrayerWidgets
 
 class MainActivity : ComponentActivity() {
     private val store by lazy { (application as AdhanApp).settings }
@@ -31,12 +32,14 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         // L'autorisation des alarmes exactes a pu changer dans les réglages d'Android.
         PrayerAlarms(this).scheduleNext()
+        PrayerWidgets.refresh(this)
     }
 
     private fun change(transform: (Settings) -> Settings) {
         val before = store.settings.value.language
         store.update(transform)
         PrayerAlarms(this).scheduleNext()
+        PrayerWidgets.refresh(this)
         if (store.settings.value.language != before) {
             Notifications.createChannels(this)
             recreate()

@@ -109,6 +109,12 @@
     <string name="text_smaller">تصغير النص</string>
     <string name="text_larger">تكبير النص</string>
     <string name="quran_source">برواية حفص. النص: مشروع تنزيل (tanzil.net)، CC BY 3.0. صفحات مصحف المدينة.</string>
+    <string name="widget_title">أدوات الشاشة الرئيسية</string>
+    <string name="widget_help">اختر أداة لإضافتها. إن لم يحدث شيء، اضغط مطولا على الشاشة الرئيسية ثم افتح الأدوات.</string>
+    <string name="widget_next">الصلاة القادمة</string>
+    <string name="widget_day">مواقيت اليوم</string>
+    <string name="widget_next_description">الصلاة القادمة والوقت المتبقي</string>
+    <string name="widget_day_description">الصلوات الخمس لليوم والتاريخ الهجري</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>
