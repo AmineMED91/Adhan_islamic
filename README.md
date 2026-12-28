@@ -18,6 +18,7 @@ Il faut un JDK 17 ou plus récent et le SDK Android 36 (Android Studio l'install
 - `app/qibla` : boussole du téléphone.
 - `app/adhkar` : textes et compteurs des adhkar.
 - `app/quran` : lecture du texte et de la dernière page lue.
+- `app/wird` : portion quotidienne du Coran, doua et hadith du jour, et leur avancement ; le rappel est dans `app/alarm`.
 - `app/widget` : widgets de l'écran d'accueil.
 - `app/ui` : écrans en Jetpack Compose.
 
@@ -32,6 +33,10 @@ La règle de calcul a été déduite par comparaison avec le [calendrier 1448 du
 ## Adhkar
 
 `app/src/main/assets/adhkar.json` contient les adhkar du matin, du soir et d'après la prière du recueil Hisn al-Muslim, avec leurs références de hadiths. Les textes viennent de la base livrée avec [react-native-prayer-times](https://www.npmjs.com/package/@shkomaghdid/react-native-prayer-times) (licence MIT, © 2026 shkomaghdid). Ils ont été comparés mot à mot à ceux de [morning-evening-adhkar-data](https://www.npmjs.com/package/@kazishariar/morning-evening-adhkar-data) et [hisnul-muslim-data](https://www.npmjs.com/package/@kazishariar/hisnul-muslim-data) ; seules des voyelles manquantes ou fautives ont été corrigées. Une relecture par une personne qualifiée reste à faire avant la publication.
+
+## Wird quotidien
+
+La doua du jour est un verset du Coran cité en entier depuis le texte de Tanzil ; la liste est dans `Wird.kt`. Le hadith du jour vient de `app/src/main/assets/hadiths.json`, produit par `tools/hadiths.py` à partir de [nawawi-40-hadith-data](https://www.npmjs.com/package/@kazishariar/nawawi-40-hadith-data) (Shariar Kazi, CC BY 4.0 ; ponctuation et mentions de source modifiées). Il contient 27 des Quarante hadiths d'an-Nawawi, tous rapportés par al-Boukhari ou Mouslim ; le recueil de chacun a été comparé à [sunnah.com](https://sunnah.com/nawawi40). Les textes doivent être relus par une personne qualifiée avant la publication.
 
 ## Coran
 

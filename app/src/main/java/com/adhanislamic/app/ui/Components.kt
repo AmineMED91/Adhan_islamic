@@ -110,7 +110,14 @@ fun LanguageChoice(selected: Language, onSelect: (Language) -> Unit) = Choice(
 )
 
 @Composable
-fun Stepper(label: String, value: Int, unit: Int, range: IntRange, onChange: (Int) -> Unit) {
+fun Stepper(
+    label: String,
+    value: Int,
+    /** Texte de l'unité ; `null` pour un simple nombre, sans signe. */
+    unit: Int?,
+    range: IntRange,
+    onChange: (Int) -> Unit,
+) {
     val decrease = stringResource(R.string.decrease)
     val increase = stringResource(R.string.increase)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -121,7 +128,7 @@ fun Stepper(label: String, value: Int, unit: Int, range: IntRange, onChange: (In
             modifier = Modifier.semantics { contentDescription = "$decrease, $label" },
         ) { Text("−", style = MaterialTheme.typography.titleLarge) }
         Text(
-            stringResource(unit, signed(value)),
+            unit?.let { stringResource(it, signed(value)) } ?: value.toString(),
             Modifier.widthIn(min = 64.dp),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyLarge,

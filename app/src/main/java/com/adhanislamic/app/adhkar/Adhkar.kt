@@ -48,16 +48,21 @@ fun loadAdhkar(context: Context): Map<AdhkarCollection, List<Dhikr>> {
         val items = json.getJSONArray(collection.key)
         List(items.length()) { index ->
             val item = items.getJSONObject(index)
-            val sources = item.getJSONArray("sources")
             Dhikr(
                 text = item.getString("text"),
                 count = item.getInt("count"),
-                sources = List(sources.length()) {
-                    val source = sources.getString(it)
-                    Source(source.substringBefore(':'), source.substringAfter(':', ""))
-                },
+                sources = item.readSources(),
                 note = item.optString("note").ifEmpty { null },
             )
         }
+    }
+}
+
+/** Sources écrites « recueil:numéro ». */
+fun JSONObject.readSources(): List<Source> {
+    val sources = getJSONArray("sources")
+    return List(sources.length()) {
+        val source = sources.getString(it)
+        Source(source.substringBefore(':'), source.substringAfter(':', ""))
     }
 }

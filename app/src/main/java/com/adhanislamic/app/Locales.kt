@@ -6,6 +6,8 @@ import android.content.res.Resources
 import androidx.annotation.StringRes
 import com.adhanislamic.app.data.Language
 import com.adhanislamic.app.data.Settings
+import com.adhanislamic.app.wird.Wird
+import com.adhanislamic.app.wird.WirdPart
 import com.adhanislamic.core.HijriDate
 import com.adhanislamic.core.Prayer
 import com.adhanislamic.core.Wilayas
@@ -53,3 +55,20 @@ fun hijriText(resources: Resources, date: LocalDate, offset: Int): String {
     val month = resources.getStringArray(R.array.hijri_months)[hijri.month - 1]
     return resources.getString(R.string.hijri_date, hijri.day.toString(), month, hijri.year.toString())
 }
+
+fun portionText(resources: Resources, pages: IntRange): String =
+    if (pages.first == pages.last) {
+        resources.getString(R.string.wird_one_page, pages.first.toString())
+    } else {
+        resources.getString(R.string.wird_page_range, pages.first.toString(), pages.last.toString())
+    }
+
+/** Ce qu'il reste à terminer aujourd'hui, par exemple « Coran, pages 3 à 7 · Doua du jour ». */
+fun remainingText(resources: Resources, wird: Wird): String =
+    WirdPart.entries.filter { it in wird.remaining }.joinToString(" · ") {
+        when (it) {
+            WirdPart.QURAN -> portionText(resources, wird.portion)
+            WirdPart.DUA -> resources.getString(R.string.wird_dua)
+            WirdPart.HADITH -> resources.getString(R.string.wird_hadith)
+        }
+    }

@@ -47,6 +47,11 @@
             android:exported="false" />
 
         <receiver
+            android:name=".alarm.WirdReceiver"
+            android:directBootAware="true"
+            android:exported="false" />
+
+        <receiver
             android:name=".alarm.RescheduleReceiver"
             android:directBootAware="true"
             android:exported="true"

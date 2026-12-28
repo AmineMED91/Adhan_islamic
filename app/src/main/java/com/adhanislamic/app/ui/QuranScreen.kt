@@ -20,6 +20,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,45 +56,92 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.adhanislamic.app.AdhanApp
 import com.adhanislamic.app.R
+import com.adhanislamic.app.alarm.WirdReminder
 import com.adhanislamic.app.data.Language
 import com.adhanislamic.app.data.Settings
+import com.adhanislamic.app.quran.Ayah
 import com.adhanislamic.app.quran.Passage
 import com.adhanislamic.app.quran.Quran
 import com.adhanislamic.app.quran.QuranPage
 import com.adhanislamic.app.quran.QuranReader
 import com.adhanislamic.app.quran.ReadingStore
 import com.adhanislamic.app.quran.Surah
+import com.adhanislamic.app.wird.Wird
+import com.adhanislamic.app.wird.WirdPart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private val QuranFont = FontFamily(Font(R.font.amiri_quran))
 
 @Composable
-fun QuranScreen(settings: Settings) {
+fun QuranScreen(settings: Settings, wirdRequested: Boolean = false, onWirdOpened: () -> Unit = {}) {
     val context = LocalContext.current
     val store = remember { ReadingStore(context) }
     val loaded by produceState<Quran?>(null) {
         value = withContext(Dispatchers.Default) { QuranReader.load(context) }
     }
     var opened by rememberSaveable { mutableStateOf<Int?>(null) }
+    var wirdOpened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(wirdRequested) {
+        if (wirdRequested) {
+            opened = null
+            wirdOpened = true
+            onWirdOpened()
+        }
+    }
+
+    val wirdStore = remember { (context.applicationContext as AdhanApp).wird }
+    val wird by wirdStore.wird.collectAsStateWithLifecycle()
+    // Au retour dans l'application, un nouveau jour a pu commencer.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { wirdStore.update() }
+    fun changeWird(transform: (Wird) -> Wird) {
+        wirdStore.update(change = transform)
+        WirdReminder.refresh(context)
+    }
 
     val quran = loaded
     val page = opened
     when {
         quran == null -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
-        page == null -> SurahList(quran, store.page, settings.language) { opened = it }
+        page == null && wirdOpened -> WirdScreen(
+            wird, quran, settings.language, ::changeWird,
+            // Reprend au milieu de la portion si la lecture a été interrompue.
+            onRead = { opened = store.page?.takeIf { it in wird.portion } ?: wird.portion.first },
+            onBack = { wirdOpened = false },
+        )
+        page == null -> SurahList(quran, store.page, wird, settings.language, { wirdOpened = true }) { opened = it }
         else -> {
             BackHandler { opened = null }
-            Reader(quran, page, settings.language, store) { opened = null }
+            val finish = {
+                changeWird { it.mark(WirdPart.QURAN, finished = true) }
+                opened = null
+            }
+            Reader(
+                quran, page, settings.language, store,
+                lastPage = wird.portion.last.takeIf { wirdOpened && WirdPart.QURAN in wird.remaining },
+                onFinish = finish,
+                onBack = { opened = null },
+            )
         }
     }
 }
 
-private fun Surah.name(language: Language) = if (language == Language.ARABIC) arabic else french
+internal fun Surah.name(language: Language) = if (language == Language.ARABIC) arabic else french
 
 @Composable
-private fun SurahList(quran: Quran, lastPage: Int?, language: Language, onOpen: (Int) -> Unit) {
+private fun SurahList(
+    quran: Quran,
+    lastPage: Int?,
+    wird: Wird,
+    language: Language,
+    onWird: () -> Unit,
+    onOpen: (Int) -> Unit,
+) {
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
         contentPadding = PaddingValues(16.dp),
@@ -105,6 +153,7 @@ private fun SurahList(quran: Quran, lastPage: Int?, language: Language, onOpen: 
                 style = MaterialTheme.typography.headlineSmall,
             )
         }
+        item { WirdCard(wird, onWird) }
         if (lastPage != null) {
             item { ResumeCard(quran.pages[lastPage - 1], language) { onOpen(lastPage) } }
         }
@@ -159,7 +208,16 @@ private fun pageLabel(page: QuranPage) =
     stringResource(R.string.quran_page, page.number.toString(), page.juz.toString())
 
 @Composable
-private fun Reader(quran: Quran, firstPage: Int, language: Language, store: ReadingStore, onBack: () -> Unit) {
+private fun Reader(
+    quran: Quran,
+    firstPage: Int,
+    language: Language,
+    store: ReadingStore,
+    /** Dernière page du wird en cours de lecture ; `null` pour une lecture libre. */
+    lastPage: Int?,
+    onFinish: () -> Unit,
+    onBack: () -> Unit,
+) {
     val pager = rememberPagerState(initialPage = firstPage - 1) { quran.pages.size }
     var textSize by remember { mutableIntStateOf(store.textSize) }
     LaunchedEffect(pager.settledPage) { store.page = pager.settledPage + 1 }
@@ -192,7 +250,14 @@ private fun Reader(quran: Quran, firstPage: Int, language: Language, store: Read
         }
         // Les pages se tournent de gauche à droite, comme dans un mushaf, quelle que soit la langue.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            HorizontalPager(pager, Modifier.fillMaxSize(), key = { it }) { PageText(quran.pages[it], textSize) }
+            HorizontalPager(pager, Modifier.fillMaxWidth().weight(1f), key = { it }) {
+                PageText(quran.pages[it], textSize)
+            }
+        }
+        if (page.number == lastPage) {
+            Button(onFinish, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Text(stringResource(R.string.wird_finish_reading))
+            }
         }
     }
 }
@@ -204,30 +269,37 @@ private fun SizeButton(label: String, description: Int, enabled: Boolean, onClic
 }
 
 @Composable
+private fun quranStyle(textSize: Int) = TextStyle(
+    color = MaterialTheme.colorScheme.onSurface,
+    fontFamily = QuranFont,
+    fontSize = textSize.sp,
+    lineHeight = (textSize * 2.3f).sp,
+    textAlign = TextAlign.Justify,
+    textDirection = TextDirection.Rtl,
+    localeList = LocaleList("ar"),
+)
+
+@Composable
 private fun PageText(page: QuranPage, textSize: Int) {
-    val style = TextStyle(
-        color = MaterialTheme.colorScheme.onSurface,
-        fontFamily = QuranFont,
-        fontSize = textSize.sp,
-        lineHeight = (textSize * 2.3f).sp,
-        textAlign = TextAlign.Justify,
-        textDirection = TextDirection.Rtl,
-        localeList = LocaleList("ar"),
-    )
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         page.passages.forEach { passage ->
-            if (passage.startsSurah) SurahHeading(passage, style)
-            // Espace insécable : le numéro du verset ne passe jamais seul à la ligne.
-            val text = remember(passage) {
-                passage.ayahs.joinToString(" ") { "${attachPauseSigns(it.text)}\u00A0${ayahMark(it.number)}" }
-            }
-            val spoken = remember(passage) { passage.ayahs.joinToString(" ") { "${it.text} (${it.number})" } }
-            Text(text, Modifier.semantics { contentDescription = spoken }, style = style)
+            if (passage.startsSurah) SurahHeading(passage, quranStyle(textSize))
+            AyahText(passage.ayahs, textSize)
         }
     }
+}
+
+@Composable
+internal fun AyahText(ayahs: List<Ayah>, textSize: Int) {
+    // Espace insécable : le numéro du verset ne passe jamais seul à la ligne.
+    val text = remember(ayahs) {
+        ayahs.joinToString(" ") { "${attachPauseSigns(it.text)}\u00A0${ayahMark(it.number)}" }
+    }
+    val spoken = remember(ayahs) { ayahs.joinToString(" ") { "${it.text} (${it.number})" } }
+    Text(text, Modifier.semantics { contentDescription = spoken }.fillMaxWidth(), style = quranStyle(textSize))
 }
 
 @Composable

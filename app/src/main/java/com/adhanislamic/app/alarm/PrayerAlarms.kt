@@ -10,12 +10,24 @@ import com.adhanislamic.app.data.AlertMode
 import com.adhanislamic.core.Prayer
 import java.time.Instant
 
+private val AlarmManager.canBeExact: Boolean
+    get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || canScheduleExactAlarms()
+
+/** Réveille le téléphone, à la minute exacte quand Android le permet. */
+internal fun AlarmManager.setWakeup(time: Instant, operation: PendingIntent) {
+    if (canBeExact) {
+        setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time.toEpochMilli(), operation)
+    } else {
+        setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time.toEpochMilli(), operation)
+    }
+}
+
 /** Une seule alarme est posée à la fois : celle de la prochaine prière annoncée. */
 class PrayerAlarms(private val context: Context) {
     private val manager = context.getSystemService(AlarmManager::class.java)
 
     val canBeExact: Boolean
-        get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
+        get() = manager.canBeExact
 
     fun scheduleNext(now: Instant = Instant.now()) {
         val settings = (context.applicationContext as AdhanApp).settings.settings.value
@@ -30,14 +42,8 @@ class PrayerAlarms(private val context: Context) {
 
     fun scheduleTest(time: Instant) = set(TEST, time, PrayerReceiver.testIntent(context, time))
 
-    private fun set(requestCode: Int, time: Instant, intent: Intent) {
-        val operation = pending(requestCode, intent)
-        if (canBeExact) {
-            manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time.toEpochMilli(), operation)
-        } else {
-            manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time.toEpochMilli(), operation)
-        }
-    }
+    private fun set(requestCode: Int, time: Instant, intent: Intent) =
+        manager.setWakeup(time, pending(requestCode, intent))
 
     private fun pending(requestCode: Int, intent: Intent) = PendingIntent.getBroadcast(
         context, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

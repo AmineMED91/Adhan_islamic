@@ -11,6 +11,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,7 +35,12 @@ private enum class Tab(val label: Int, val icon: Int) {
 }
 
 @Composable
-fun AdhanRoot(settingsFlow: StateFlow<Settings>, change: ChangeSettings) {
+fun AdhanRoot(
+    settingsFlow: StateFlow<Settings>,
+    wirdRequested: Boolean = false,
+    onWirdOpened: () -> Unit = {},
+    change: ChangeSettings,
+) {
     val settings by settingsFlow.collectAsStateWithLifecycle()
     if (!settings.onboarded) {
         WelcomeScreen(settings, change)
@@ -42,6 +48,7 @@ fun AdhanRoot(settingsFlow: StateFlow<Settings>, change: ChangeSettings) {
     }
 
     var tab by rememberSaveable { mutableStateOf(Tab.TIMES) }
+    LaunchedEffect(wirdRequested) { if (wirdRequested) tab = Tab.QURAN }
     BackHandler(enabled = tab != Tab.TIMES) { tab = Tab.TIMES }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -62,7 +69,7 @@ fun AdhanRoot(settingsFlow: StateFlow<Settings>, change: ChangeSettings) {
         Box(Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding())) {
             when (tab) {
                 Tab.TIMES -> TimesScreen(settings)
-                Tab.QURAN -> QuranScreen(settings)
+                Tab.QURAN -> QuranScreen(settings, wirdRequested, onWirdOpened)
                 Tab.QIBLA -> QiblaScreen(settings)
                 Tab.ADHKAR -> AdhkarScreen(settings)
                 Tab.SETTINGS -> SettingsScreen(settings, change)

@@ -190,18 +190,7 @@ private fun DhikrCard(dhikr: Dhikr, count: Int, onCount: () -> Unit) {
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             dhikr.note?.let { Help(stringResource(noteLabel(it))) }
-            Text(
-                dhikr.text,
-                Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    fontSize = 23.sp,
-                    lineHeight = 42.sp,
-                    textAlign = TextAlign.Start,
-                    // Le texte reste arabe, donc de droite à gauche, même quand l'application est en français.
-                    textDirection = TextDirection.Rtl,
-                    localeList = LocaleList("ar"),
-                ),
-            )
+            ArabicText(dhikr.text)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     dhikr.sources.map { it.label() }.joinToString(" · "),
@@ -223,6 +212,20 @@ private fun DhikrCard(dhikr: Dhikr, count: Int, onCount: () -> Unit) {
     }
 }
 
+@Composable
+internal fun ArabicText(text: String) = Text(
+    text,
+    Modifier.fillMaxWidth(),
+    style = MaterialTheme.typography.bodyLarge.copy(
+        fontSize = 23.sp,
+        lineHeight = 42.sp,
+        textAlign = TextAlign.Start,
+        // Le texte reste arabe, donc de droite à gauche, même quand l'application est en français.
+        textDirection = TextDirection.Rtl,
+        localeList = LocaleList("ar"),
+    ),
+)
+
 private fun noteLabel(note: String): Int = when (note) {
     "three_fajr_maghrib" -> R.string.note_three_fajr_maghrib
     "after_fajr_maghrib" -> R.string.note_after_fajr_maghrib
@@ -231,7 +234,7 @@ private fun noteLabel(note: String): Int = when (note) {
 }
 
 @Composable
-private fun Source.label(): String {
+internal fun Source.label(): String {
     val name = stringResource(
         when (book) {
             "quran" -> R.string.source_quran

@@ -15,6 +15,9 @@ data class Passage(val surah: Surah, val basmala: String?, val ayahs: List<Ayah>
 
 data class QuranPage(val number: Int, val juz: Int, val passages: List<Passage>)
 
+/** Pages du mushaf de Médine. */
+const val PAGE_COUNT = 604
+
 class Quran(val surahs: List<Surah>, val pages: List<QuranPage>)
 
 /**

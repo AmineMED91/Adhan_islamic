@@ -58,7 +58,7 @@
     <string name="battery_title">البطارية</string>
     <string name="battery_help">في بعض الهواتف، يمنع توفير البطارية تشغيل الأذان. أزل التطبيق من قائمة التحسين.</string>
     <string name="battery_open">فتح الإعداد</string>
-    <string name="about">يحسب التطبيق المواقيت بنفسه، ولا تربطه صفة رسمية بوزارة الشؤون الدينية والأوقاف. إحداثيات المدن: GeoNames (CC BY 4.0).</string>
+    <string name="about">يحسب التطبيق المواقيت بنفسه، ولا تربطه صفة رسمية بوزارة الشؤون الدينية والأوقاف. إحداثيات المدن: GeoNames (CC BY 4.0). الأحاديث: Shariar Kazi (CC BY 4.0) مع تعديل علامات الترقيم.</string>
     <string name="notification_title">حان وقت صلاة %1$s</string>
     <string name="notification_test">تجربة الأذان</string>
     <string name="channel_adhan">الأذان</string>
@@ -115,6 +115,34 @@
     <string name="widget_day">مواقيت اليوم</string>
     <string name="widget_next_description">الصلاة القادمة والوقت المتبقي</string>
     <string name="widget_day_description">الصلوات الخمس لليوم والتاريخ الهجري</string>
+    <string name="wird_title">وِردي اليومي</string>
+    <string name="wird_invite">حدد وِردك من القرآن ووقت التذكير.</string>
+    <string name="wird_remaining">بقي: %1$s</string>
+    <string name="wird_finished">أتممت وِرد اليوم.</string>
+    <string name="wird_quran">الوِرد القرآني</string>
+    <string name="wird_quran_choice">قراءة القرآن كل يوم</string>
+    <string name="wird_pages">صفحات كل يوم</string>
+    <string name="wird_pages_help">ختم القرآن في %1$s يوما. الحزب نحو 10 صفحات والجزء نحو 20 صفحة.</string>
+    <string name="wird_start">البدء من الصفحة</string>
+    <string name="wird_start_help">من 1 إلى %1$s</string>
+    <string name="wird_one_page">القرآن، الصفحة %1$s</string>
+    <string name="wird_page_range">القرآن، الصفحات %1$s إلى %2$s</string>
+    <string name="wird_read">اقرأ</string>
+    <string name="wird_finish_reading">أتممت وِردي</string>
+    <string name="wird_done">تم</string>
+    <string name="wird_dua">دعاء اليوم</string>
+    <string name="wird_dua_choice">دعاء من القرآن كل يوم</string>
+    <string name="wird_reminder">التذكير</string>
+    <string name="wird_reminder_help">إشعار كل يوم في هذا الوقت، إلا إذا أتممت وِردك.</string>
+    <string name="wird_reminder_at">تذكير كل يوم على %1$s</string>
+    <string name="wird_save">حفظ</string>
+    <string name="wird_edit">تعديل وِردي</string>
+    <string name="wird_stop">إيقاف الوِرد</string>
+    <string name="wird_notification">لا تنس إتمام وِردك</string>
+    <string name="channel_wird">تذكير الوِرد</string>
+    <string name="wird_hadith">حديث اليوم</string>
+    <string name="wird_hadith_choice">حديث من أحاديث النبي ﷺ كل يوم</string>
+    <string name="wird_hadith_source">%1$s. الأربعون النووية، رقم %2$s</string>
     <string-array name="hijri_months">
         <item>محرم</item>
         <item>صفر</item>
